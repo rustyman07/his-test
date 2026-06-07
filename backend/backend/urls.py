@@ -6,7 +6,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from .views import RegisterView
+from .views import RegisterView,get_user
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -17,10 +17,11 @@ urlpatterns = [
 
     # 🔐 REGISTER (NO APP FOLDER, direct view import)
     path('api/auth/register/', RegisterView.as_view(), name='register'),
+    path("api/auth/user/", get_user, name="user"),
 
     # 🏥 MODULES
     path('api/', include('app.his.patient.urls')),
     path('api/', include('app.his.admission.urls')),
-    path('api/', include('app.his.items.urls')),
-    path('api/', include('app.his.charging.urls')),
+    path('api/', include('app.has.items.urls')),
+    path('api/', include('app.has.charging.urls')),
 ]

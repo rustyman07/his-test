@@ -1,8 +1,11 @@
 from rest_framework import serializers
 from .models import Item
-
+from django.contrib.auth.models import User
+from backend.serializers import UserSerializer
 
 class ItemSerializer(serializers.ModelSerializer):
+    created_by = UserSerializer()
+
     class Meta:
         model = Item
         fields = '__all__'

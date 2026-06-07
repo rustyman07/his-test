@@ -4,13 +4,10 @@ from app.his.admission.models import HospitalRecord
 
 
 class Item(models.Model):
-    hospital_record = models.ForeignKey(
-        HospitalRecord,
-        on_delete=models.CASCADE,
-        related_name='items'
-    )
+
 
     item_name = models.CharField(max_length=100)
+    item_code = models.CharField(max_length=10,null=True)
     description = models.TextField(blank=True, null=True)
 
     quantity = models.PositiveIntegerField(default=1)

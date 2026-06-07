@@ -12,7 +12,10 @@ class PatientListCreateView(generics.ListCreateAPIView):
     serializer_class = PatientSerializer    
 
     def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user)
+        if self.request.user.is_authenticated:  
+            serializer.save(created_by=self.request.user)
+        else:
+            serializer.save()
 
 # Create your views here.
 

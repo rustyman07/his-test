@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import Sale,SaleDetail
-
+from app.has.items.serializers import ItemSerializer
 
 
 class SaleSerializer(serializers.ModelSerializer):
@@ -12,7 +12,8 @@ class SaleSerializer(serializers.ModelSerializer):
 
 
 class SaleDetailSerializer(serializers.ModelSerializer):
+    item = ItemSerializer(read_only=True)
     class Meta:
         model = SaleDetail
-        fields = '__all__'
+        fields = ['item']
         read_only_fields = ['total']

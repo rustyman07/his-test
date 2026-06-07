@@ -3,6 +3,7 @@ from .models import HospitalRecord
 
 
 class HospitalRecordSerializer(serializers.ModelSerializer):
+    
     class Meta:
         model = HospitalRecord
         fields = '__all__'
